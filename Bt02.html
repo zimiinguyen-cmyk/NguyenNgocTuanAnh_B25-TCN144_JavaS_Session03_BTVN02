@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="UTF-8">
+    <head>
+        <meta charset="vi">
+        <title>Mượn sách</title>
+    </head>
+    <body>
+        <script>
+            let soLuot = +prompt("Hôm nay có bao nhiêu lượt trả sách?");
+let tongLuotTra = 0;
+let soLuotTraMuon = 0;
+
+for (let i = 1; i <= soLuot; i++) {
+    console.log("----- Lượt trả thứ " + i + " -----");
+
+    let tenNguoi = prompt("Nhập tên người trả:");
+    let tenSach = prompt("Nhập tên sách:");
+
+    let soNgay;
+    do {
+        soNgay = +prompt("Nhập số ngày đã mượn (>= 1):");
+        if (!Number.isInteger(soNgay) || soNgay < 1) {
+            console.log("Số ngày không hợp lệ, vui lòng nhập lại!");
+        }
+    } while (!Number.isInteger(soNgay) || soNgay < 1);
+
+    if (soNgay <= 14) {
+        console.log("Trả đúng hạn");
+    } else if (soNgay >= 15 && soNgay <= 21) {
+        console.log("Trả muộn nhẹ");
+        console.log("Phạt nhắc nhở");
+        soLuotTraMuon++;
+    } else {
+        console.log("Quá hạn nghiêm trọng");
+        console.log("Cần ghi biên bản phạt");
+        soLuotTraMuon++;
+    }
+
+    tongLuotTra++;
+}
+
+console.log("===== THỐNG KÊ CUỐI NGÀY =====");
+console.log("Tổng số lượt trả sách: " + tongLuotTra);
+console.log("Số lượt trả muộn (>= 15 ngày): " + soLuotTraMuon);
+
+        </script>
+    </body>
+</html>
